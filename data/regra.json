@@ -1,0 +1,20 @@
+{
+  "atualizado_em": "2026-12-31",
+  "versao_dados": "2026.12.31",
+  "natureza": "caso fonte e desenho de isolamento, sem dado pessoal",
+  "fontes": [
+    {
+      "id": "cves-2026-12-22",
+      "nome": "Catálogo de CVEs de IA e MCP",
+      "fonte": "mcp-memory-service com 19 CVEs divulgadas em 22/12/2026, oito críticas",
+      "data_fonte": "2026-12-22",
+      "data_conferencia": "2026-12-31"
+    }
+  ],
+  "regra": {
+    "dono_obrigatorio": true,
+    "token_hash": "sha256",
+    "busca_cruza_dono": false,
+    "expiracao": true
+  }
+}

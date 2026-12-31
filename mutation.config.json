@@ -1,0 +1,23 @@
+{
+  "break": 100,
+  "mutantes": [
+    {
+      "nome": "busca cruza dono",
+      "arquivo": "src/memoria_com_dono_mcp/core/memoria.py",
+      "de": "caixa = self._registros.get(dono, {})",
+      "para": "caixa = next(iter(self._registros.values()), {})"
+    },
+    {
+      "nome": "expiração desligada",
+      "arquivo": "src/memoria_com_dono_mcp/core/memoria.py",
+      "de": "r[\"expira_em\"] <= instante",
+      "para": "r[\"expira_em\"] <= 0"
+    },
+    {
+      "nome": "ttl mínimo errado",
+      "arquivo": "src/memoria_com_dono_mcp/core/memoria.py",
+      "de": "max(60,",
+      "para": "max(6000,"
+    }
+  ]
+}

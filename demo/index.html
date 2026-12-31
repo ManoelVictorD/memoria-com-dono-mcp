@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memória com Dono MCP</title>
+<meta name="description" content="Servidor MCP de memória fechado por padrão: dono obrigatório por registro, token por usuário com hash, expiração e apagamento comprovados, busca que nunca cruza dono e testes que provam o isolamento. Caso fonte: mcp-memory-service acumulou 19 CVEs divulgadas em 22/12/2026, oito críticas.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header>
+  <p class="selo">Memória com Dono MCP · MCP · conferido em 31/12/2026</p>
+  <h1>Memória sem dono, sem autenticação e sem expiração mistura contexto, vaza dado pessoal e vira superfície de ataque, como mostram as 19 CVEs de 22/12/2026.</h1>
+  <p>O mcp-memory-service acumulou 19 CVEs divulgadas em 22/12/2026, oito delas críticas, no catálogo de CVEs de software de IA e servidores MCP atualizado em 22/12/2026 (análise de mercado de 23/12/2026).</p>
+</header>
+<main id="conteúdo">
+
+    <form id="formulario">
+      <label>Dono da memória <input id="dono" type="text" value="cliente-a" required></label>
+      <label>Texto para registrar <input id="texto" type="text" value="Prefere relatório às sextas" required></label>
+      <button type="submit">Registrar e buscar</button>
+    </form>
+    <section id="resultado" aria-live="polite"><p>Demonstração local do isolamento: a busca de um dono nunca enxerga a caixa do outro.</p></section>
+    <h2>Como o isolamento funciona</h2>
+    <ol>
+      <li>Dono obrigatório por registro, sem exceção.</li>
+      <li>Token por usuário guardado só como hash SHA-256.</li>
+      <li>Busca chaveada pelo dono autenticado, nunca por parâmetro forjável.</li>
+      <li>Expiração por TTL e apagamento com prova.</li>
+    </ol>
+  <h2>Fontes e validade</h2>
+  <p>Recorte conferido em 31/12/2026, válido até 31/03/2027. Código, API e testes em https://github.com/ManoelVictorD/memoria-com-dono-mcp. Ferramenta educativa, sem vínculo com órgão público ou empresa citada.</p>
+</main>
+<footer><p>Memória com Dono MCP, projeto aberto de Manoel Victor Duarte, licença MIT.</p></footer>
+<script src="./app.js"></script>
+</body>
+</html>

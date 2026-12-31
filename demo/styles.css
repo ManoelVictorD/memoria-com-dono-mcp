@@ -1,0 +1,48 @@
+/* Identidade propria do produto, valores so em tokens (A160). */
+:root {
+  --papel: #f3efe9;
+  --tinta: #241d2b;
+  --primaria: #4a2c6d;
+  --secundaria: #0f5e52;
+  --cartao: #ffffff;
+  --linha: #d8d2c4;
+  --fonte: Georgia, "Times New Roman", serif;
+  --fonte-mono: monospace;
+  --peso-forte: 700;
+  --titulo: clamp(1.8rem, 5vw, 3rem);
+  --largura: 62rem;
+  --espaco-1: 0.4rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.6rem;
+  --espaco-4: 0.8rem;
+  --espaco-5: 1rem;
+  --espaco-6: 1.2rem;
+  --espaco-7: 1.5rem;
+  --espaco-8: 2.5rem;
+  --alvo: 44px;
+  --raio: 8px;
+  --raio-cartao: 14px;
+  --fora-da-tela: -9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--fonte); line-height: 1.55; }
+header { background: var(--primaria); color: var(--cartao); padding: var(--espaco-8) var(--espaco-5); }
+header > *, main, footer { max-width: var(--largura); margin-left: auto; margin-right: auto; }
+main { padding: var(--espaco-7) var(--espaco-5) var(--espaco-8); display: grid; gap: var(--espaco-5); }
+h1 { font-size: var(--titulo); line-height: 1.12; }
+.selo { font-family: var(--fonte-mono); border: 2px dashed var(--cartao);
+  display: inline-block; padding: var(--espaco-1) var(--espaco-4); border-radius: var(--raio); }
+form { display: grid; gap: var(--espaco-5); background: var(--cartao);
+  border: 1px solid var(--linha); border-radius: var(--raio-cartao); padding: var(--espaco-7); }
+label { display: grid; gap: var(--espaco-1); font-weight: var(--peso-forte); }
+select, input { min-height: var(--alvo); padding: var(--espaco-2); font: inherit;
+  border: 2px solid var(--linha); border-radius: var(--raio); width: 100%; }
+button { min-height: var(--alvo); padding: var(--espaco-3) var(--espaco-6); font: inherit; font-weight: var(--peso-forte);
+  background: var(--primaria); color: var(--cartao); border: none; border-radius: var(--raio); cursor: pointer; }
+#resultado { background: var(--cartao); border-left: 8px solid var(--secundaria);
+  border-radius: var(--raio); padding: var(--espaco-5) var(--espaco-7); }
+.skip-link { position: absolute; left: var(--fora-da-tela); }
+.skip-link:focus { left: 0; background: var(--cartao); padding: var(--espaco-3) var(--espaco-5); }
+:focus-visible { outline: 3px solid var(--secundaria); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }

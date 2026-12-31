@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memoria-com-dono-mcp"
+version = "1.0.0"
+description = "Servidor MCP de memória fechado por padrão: dono obrigatório por registro, token por usuário com hash, expiração e apagamento comprovados, busca que nunca cruza dono e testes que provam o isolamento. Caso fonte: mcp-memory-service acumulou 19 CVEs divulgadas em 22/12/2026, oito críticas."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["mcp", "model-context-protocol", "memoria", "agentes-ia", "lgpd", "cybersecurity", "isolamento", "brasil"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+dependencies = [
+    "fastapi==0.167.0",
+    "uvicorn[standard]==0.56.0",
+    "pydantic==2.14.4",
+]
+
+[project.scripts]
+memoria-com-dono-mcp = "memoria_com_dono_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://manoelvictord.github.io/memoria-com-dono-mcp/"
+Repository = "https://github.com/ManoelVictorD/memoria-com-dono-mcp"
+Issues = "https://github.com/ManoelVictorD/memoria-com-dono-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S"]
+ignore = ["S110", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101", "S106", "S310"]
+"fuzz/*.py" = ["S101", "S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+
+[tool.mypy]
+ignore_missing_imports = true
+warn_unused_ignores = true
