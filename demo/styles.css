@@ -46,3 +46,10 @@ button { min-height: var(--alvo); padding: var(--espaco-3) var(--espaco-6); font
 .skip-link:focus { left: 0; background: var(--cartao); padding: var(--espaco-3) var(--espaco-5); }
 :focus-visible { outline: 3px solid var(--secundaria); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none; } }
+
+/* ESP-16: modo de cores forcadas do Windows (forced-colors) */
+@media (forced-colors: active) {
+  * { forced-color-adjust: auto; }
+  a, button, input, select, textarea { border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}
