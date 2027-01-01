@@ -1,4 +1,5 @@
 """Estados da demonstracao: loading, empty e error com texto real."""
+
 import pathlib
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -25,6 +26,7 @@ def test_metamorfico_e_rollback_de_dono():
     # tecnicas antecipatorias: trocar a ordem de escrita nao mistura donos
     # (metamorfico) e apagar volta ao estado anterior (rollback)
     from memoria_com_dono_mcp.core.memoria import MemoriaComDono
+
     m = MemoriaComDono()
     registro = m.registrar("ana", "segredo da ana", agora=1000)
     m.registrar("bia", "segredo da bia", agora=1000)

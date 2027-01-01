@@ -6,6 +6,7 @@ conexao, e prova que o cliente com timeout curto degrada com erro legivel
 em vez de travar. Sem rede externa: tudo em 127.0.0.1, porta efemera.
 Uso: python3 scripts/falha-rede-check.py
 """
+
 import http.client
 import socket
 import threading
@@ -48,7 +49,8 @@ def main():
     try:
         # caminho saudavel responde
         status, corpo = buscar(porta, "/ok", timeout=2)
-        assert status == 200 and corpo == b"ok", (status, corpo)
+        if status != 200 or corpo != b"ok":
+            raise SystemExit(f"resposta inesperada: {status} {corpo!r}")
         # injecao de latencia: cliente desiste no timeout, sem travar a tela
         inicio = time.monotonic()
         try:
@@ -56,7 +58,8 @@ def main():
             raise AssertionError("timeout nao disparou na injecao de latencia")
         except (TimeoutError, socket.timeout, OSError):
             pass
-        assert time.monotonic() - inicio < 2.5, "cliente travou alem do timeout"
+        if time.monotonic() - inicio >= 2.5:
+            raise SystemExit("cliente travou alem do timeout")
         # corte: porta fechada vira erro de conexao legivel, nao excecao crua
         try:
             buscar(1, "/ok", timeout=0.5)
